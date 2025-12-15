@@ -1,0 +1,2 @@
+# mediamtxTest
+关于mediamtx生成hls或webrtc流，可直接在网页上播放
