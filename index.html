@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediaMTX 流播放器</title>
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+</head>
+<body>
+    <h1>MediaMTX HLS 流播放</h1>
+    <video id="video" controls style="width: 100%; max-width: 800px;"></video>
+    <script>
+        const video = document.getElementById('video');
+        const videoSrc = 'http://localhost:8888/r1/index.m3u8';
+
+        if (Hls.isSupported()) {
+            const hls = new Hls();
+            hls.loadSource(videoSrc);
+            hls.attachMedia(video);
+        } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+            video.src = videoSrc;
+        }
+    </script>
+</body>
+</html></content>
+<parameter name="filePath">/workspaces/mediamtxTest/index.html
